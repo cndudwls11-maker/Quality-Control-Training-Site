@@ -1,0 +1,12 @@
+{
+  "name": "quality-control-training-site",
+  "compatibility_date": "2026-11-01",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quality-control-training-db",
+      "database_id": "b03bcb06-1707-4289-92ae-e2cd3d58d6a1"
+    }
+  ]
+}
