@@ -2,11 +2,11 @@
 // 미션 12: 최종 리포트 (역량 프로필, 약점 분석, 면접 질문 연결)
 (() => {
 const P = window.PP, { esc, fb } = P;
-const COMP = [['spec', '도면·규격 해석', [1, 5]], ['risk', '리스크 분석', [2, 3]], ['stat', '측정·통계', [4, 5]], ['chg', '변경 관리', [9]], ['prob', '문제해결(근본원인)', [10]], ['aud', '심사 대응', [11]]];
+const COMP = [['spec', '도면·규격 해석', [1, 5]], ['risk', '리스크 분석(DFMEA·PFMEA·관리계획)', [2, 3, 14]], ['stat', '측정·통계', [4, 5]], ['gate', '개발 게이트 판단', [13, 15, 16, 17, 18]], ['chg', '변경 관리', [9]], ['prob', '문제해결(근본원인)', [10]], ['aud', '심사 대응', [11]]];
 const ld = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
 const profile = () => COMP.map(c => { const v = c[2].map(n => P.res(n)).filter(Boolean).map(x => x.pct); return { id: c[0], name: c[1], pct: v.length ? Math.round(v.reduce((s, x) => s + x, 0) / v.length) : null }; });
 const weakest = () => { const p = profile().filter(x => x.pct !== null); return p.length ? p.reduce((a, b) => b.pct < a.pct ? b : a) : null; };
-const IQ = [['신규 금형을 다른 공장으로 옮길 때 어떤 조치를 했습니까?', 'chg'], ['Ppk가 1.5로 나왔을 때 어떻게 판단합니까?', 'stat'], ['클레임 재발방지를 어떻게 확인했습니까?', 'prob'], ['PFMEA에서 심각도 10 항목을 어떻게 관리합니까?', 'risk'], ['도면과 RFQ의 개정이 다르면 어떻게 합니까?', 'spec'], ['고객 심사에서 부적합을 받았을 때 어떻게 대응했습니까?', 'aud']];
+const IQ = [['신규 금형을 다른 공장으로 옮길 때 어떤 조치를 했습니까?', 'chg'], ['Ppk가 1.5로 나왔을 때 어떻게 판단합니까?', 'stat'], ['클레임 재발방지를 어떻게 확인했습니까?', 'prob'], ['PFMEA에서 심각도 10 항목을 어떻게 관리합니까?', 'risk'], ['도면과 RFQ의 개정이 다르면 어떻게 합니까?', 'spec'], ['고객 심사에서 부적합을 받았을 때 어떻게 대응했습니까?', 'aud'], ['양산 승인(PRA)에서 미해결 이슈가 있을 때 어떻게 판단합니까?', 'gate']];
 const bars = p => p.map(x => '<div style="margin:4px 0"><span style="display:inline-block;width:150px">' + esc(x.name) + '</span><span style="display:inline-block;width:240px;background:#e5eefb;border-radius:4px;vertical-align:middle"><span style="display:block;height:14px;border-radius:4px;background:' + (x.pct === null ? '#ccc' : x.pct >= 80 ? '#2a9d5c' : x.pct >= 60 ? '#e0a100' : '#d14343') + ';width:' + (x.pct || 0) + '%"></span></span> ' + (x.pct === null ? '미수행' : x.pct + '점') + '</div>').join('');
 const allFlags = () => { const o = []; Object.keys(P.all.m).forEach(n => { const m = P.all.m[n]; if (m && m.flags) Object.values(m.flags).forEach(t => o.push('미션 ' + n + ': ' + t)); }); return o; };
 const ext = () => { const pr = ld('proc-mission-result'), oq = ld('oqc-mission-result'), iq = ld('iqc-mission-v1'); return { iqc: ((iq.leaks || []).length), proc: (pr.risks || []).length, oqc: oq.leak ? 1 : 0 }; };

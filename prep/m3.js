@@ -20,7 +20,7 @@ const STEP = (name, key, opts, hint) => ({
 });
 P.reg(3, {
   title: '관리계획서 작성', info: sc => 'PFMEA(미션 2) 결과 ' + (sc.linked ? '연동됨' : '미완료, 기본값 사용') + ' · 개정 Rev.A',
-  gen: seed => { const r = P.res(2), flags = r ? r.flags : [], ap = x => x.id === 'c4' && flags.some(f => f.startsWith('act_m5') || f === 'apMiss') ? 'H' : x.id === 'c2' && flags.some(f => f.startsWith('act_m2')) ? 'H' : '';
+  gen: seed => { const r2 = P.res(2), r14 = P.res(14), r = r2 || r14, flags = (r2 ? r2.flags : []).concat(r14 ? r14.flags : []), ap = x => x.id === 'c4' && flags.some(f => f.startsWith('act_m5') || f === 'apMiss' || f === 'pfx_d5') ? 'H' : x.id === 'c2' && flags.some(f => f.startsWith('act_m2')) ? 'H' : '';
     return { linked: !!r, items: ITEMS.map(x => ({ ...x, ap: ap(x) })) }; },
   steps: [
     STEP('측정 방법 선택', 'm_', METH, '특성에 맞는 측정 방법을 선택하세요. 공차 대비 측정기 분해능은 1/10 이하가 원칙이고, 육안은 정량 특성에 쓰지 않습니다.'),

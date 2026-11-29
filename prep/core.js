@@ -36,7 +36,7 @@ window.PP = (() => {
     h += fl.length ? P.fb('bad', '<b>놓친 점 ' + fl.length + '건</b><br>' + fl.map(esc).join('<br>') + '<br>이 선택은 뒤 미션(수입검사·공정·클레임)에서 다시 등장합니다.') : P.fb('good', '핵심 포인트를 모두 짚었습니다.');
     if (def.extra) h += def.extra(st);
     P.all.res['m' + P.mid] = { pct, flags: Object.keys(st.flags), seed: st.seed }; P.save();
-    const NX = { 0: ['index.html?m=1', '미션 1'], 1: ['index.html?m=2', '미션 2'], 2: ['index.html?m=3', '미션 3'], 3: ['index.html?m=4', '미션 4'], 4: ['index.html?m=5', '미션 5'], 5: ['../iqc/index.html', '미션 6 수입검사'], 9: ['index.html?m=10', '미션 10'], 10: ['index.html?m=11', '미션 11'], 11: ['index.html?m=12', '미션 12 최종 리포트'] };
+    const NX = { 0: ['index.html?m=1', '미션 1'], 1: ['index.html?m=13', 'DIA·PIA 게이트'], 13: ['index.html?m=14', 'DFMEA 작성'], 14: ['index.html?m=15', 'DV/DVR 게이트'], 15: ['index.html?m=2', 'PFMEA 작성'], 2: ['index.html?m=3', '미션 3'], 3: ['index.html?m=4', '미션 4'], 4: ['index.html?m=16', 'PV/PVR 게이트'], 16: ['index.html?m=17', 'PRA 게이트'], 17: ['index.html?m=5', '미션 5 PPAP'], 18: ['index.html?m=9', '미션 9 4M 변경'], 5: ['../iqc/index.html', '미션 6 수입검사'], 9: ['index.html?m=10', '미션 10'], 10: ['index.html?m=11', '미션 11'], 11: ['index.html?m=12', '미션 12 최종 리포트'] };
     const nx = NX[P.mid] ? '<a href="' + NX[P.mid][0] + '"><button class="primary">다음: ' + NX[P.mid][1] + '</button></a>' : '<a href="../home.html"><button class="primary">미션 목록으로</button></a>';
     return h + '<button data-act="restart">같은 시드 다시 풀기</button> <button data-act="newseed">다른 시나리오</button> ' + nx + '</div>';
   }

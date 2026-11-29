@@ -2,7 +2,7 @@
 // 미션 11 (2/2): 심사 대응 단계
 (() => {
 const P = window.PP, { esc, fb, table } = P, { Q, EV, REQ, MAJ, DEF, SEV, shuf } = window.M11;
-const pastFlags = () => { const out = []; [1, 2, 3, 4, 5, 9, 10].forEach(n => { const m = P.all.m[n]; if (m && m.flags) Object.keys(m.flags).forEach(k => out.push([k, m.flags[k], n])); }); return out; };
+const pastFlags = () => { const out = []; [1, 2, 3, 4, 5, 9, 10, 13, 14, 15, 16, 17, 18].forEach(n => { const m = P.all.m[n]; if (m && m.flags) Object.keys(m.flags).forEach(k => out.push([k, m.flags[k], n])); }); return out; };
 P.reg(11, {
   title: '심사 대응 (품질 5스타·BIQS·SQ·IATF 예시)', info: sc => '심사원 질문 ' + sc.q.length + '개 · 증빙 ' + sc.rq.length + '건 · 지적 ' + sc.fd.length + '건',
   gen: seed => {

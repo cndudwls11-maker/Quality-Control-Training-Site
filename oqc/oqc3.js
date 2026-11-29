@@ -11,7 +11,7 @@ function summary() {
   h += leak ? fb('bad', '<b>불량 유출 가능성</b><br>이 LOT는 고객 클레임(미션 10 8D)에서 유출 원인으로 다시 등장합니다. 8D에서는 "왜 출하검사에서 걸러지지 않았는가"에 답해야 합니다.') : fb('good', '불량 유출 없이 출하 결정을 마쳤습니다.');
   if (run.overHold) h += fb('', '문제가 없는 LOT를 보류·정정해 납기 지연이 발생했습니다. 근거가 충분하면 출하하는 판단도 필요합니다.');
   try { localStorage.setItem('oqc-mission-result', JSON.stringify({ leak, lot: run.sc.lot })); } catch {}
-  return h + '<button data-act="restart">같은 시드 다시 풀기</button> <button class="primary" data-act="newseed">다른 출하 건</button> <a href="../prep/index.html?m=9"><button class="primary">다음: 미션 9 4M 변경</button></a> <a href="../home.html"><button>미션 목록</button></a></div>';
+  return h + '<button data-act="restart">같은 시드 다시 풀기</button> <button class="primary" data-act="newseed">다른 출하 건</button> <a href="../prep/index.html?m=18"><button class="primary">다음: SRA 출하 승인 게이트</button></a> <a href="../home.html"><button>미션 목록</button></a></div>';
 }
 function newRun(seed) { U.run = { seed, step: 0, sc: window.OQC_GEN.generateScenario(seed, U.carry()), ans: {}, score: [] }; U.save(); render(); }
 function render() {

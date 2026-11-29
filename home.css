@@ -20,3 +20,4 @@
 .m.done .top em{display:none}
 footer{text-align:center;color:var(--sub);font-size:.82rem;padding:30px 0 10px}
 @media(max-width:700px){.hero{padding:30px 22px}.hero h1{font-size:1.6rem}}
+.c4 .top{background:linear-gradient(135deg,#d9480f,#ff922b)}.meta i.gt{background:#fff3e0;color:#c2410c;font-weight:700}.part .gl{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#eef3ff;color:#0b5cd5;font-size:.78rem;font-weight:700}.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px;font-size:.82rem}.flow b{padding:4px 10px;border-radius:999px;background:#fff3e0;color:#c2410c}.flow s{text-decoration:none;color:#94a3b8}
