@@ -36,7 +36,7 @@ window.PP = (() => {
     h += fl.length ? P.fb('bad', '<b>놓친 점 ' + fl.length + '건</b><br>' + fl.map(esc).join('<br>') + '<br>이 선택은 뒤 미션(수입검사·공정·클레임)에서 다시 등장합니다.') : P.fb('good', '핵심 포인트를 모두 짚었습니다.');
     if (def.extra) h += def.extra(st);
     P.all.res['m' + P.mid] = { pct, flags: Object.keys(st.flags), seed: st.seed }; P.save();
-    const nx = P.mid < 4 ? '<a href="index.html?m=' + (P.mid + 1) + '"><button class="primary">다음: 미션 ' + (P.mid + 1) + '</button></a>' : '<a href="../home.html"><button class="primary">미션 목록으로</button></a>';
+    const nx = P.mid < 5 ? '<a href="index.html?m=' + (P.mid + 1) + '"><button class="primary">다음: 미션 ' + (P.mid + 1) + '</button></a>' : '<a href="../home.html"><button class="primary">미션 목록으로</button></a>';
     return h + '<button data-act="restart">같은 시드 다시 풀기</button> <button data-act="newseed">다른 시나리오</button> ' + nx + '</div>';
   }
   function render() {
@@ -71,7 +71,7 @@ window.PP = (() => {
   });
   P.boot = () => {
     load(); const q = Number(new URLSearchParams(location.search).get('m'));
-    P.mid = q >= 0 && q <= 4 && P.M[q] ? q : 0;
+    P.mid = q >= 0 && q <= 5 && P.M[q] ? q : 0;
     $('newRun').addEventListener('click', () => start(Math.max(1, Number($('seed').value) || 1)));
     if (!P.st()) start(1); else { P.sc = P.M[P.mid].gen(P.st().seed); render(); }
   };
